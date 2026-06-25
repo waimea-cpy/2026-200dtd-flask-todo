@@ -11,7 +11,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 
-	<title>Creatures {% block title %}{% endblock %}</title>
+	<title>Tasks To Do{% block title %}{% endblock %}</title>
 
     <link rel="icon" href="/static/images/icon.svg">
 
@@ -23,20 +23,6 @@
 </head>
 
 <body>
-
-    <header>
-        <a href="/">
-            <img src="/static/images/icon.svg" alt="Creature Icon" class="logo">
-        </a>
-
-        <h1>Creatures</h1>
-
-        <nav>
-            <a href="/">Home</a>
-            <a href="/creatures">Creature List</a>
-            <a href="/help">Help</a>
-        </nav>
-    </header>
 
     {# Show flash messages from any previous events #}
     {% include "partials/messages.jinja" %}

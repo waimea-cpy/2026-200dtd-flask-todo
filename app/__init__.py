@@ -21,42 +21,34 @@ app = Flask(__name__)
 #===========================================================
 
 #-----------------------------------------------------------
-# Welcome page
+# Tasks list on home page
 #-----------------------------------------------------------
 @app.get("/")
-def show_welcome():
-    return render_template("pages/welcome.jinja")
-
-
-#-----------------------------------------------------------
-# Creature list page - Show all the creatures
-#-----------------------------------------------------------
-@app.get("/creatures")
-def show_all_creatures():
+def show_all_tasks():
     with connect_db() as db:
         sql = """
-            SELECT id, species, name
-            FROM creatures
+            SELECT id, name, priority, complete
+            FROM tasks
+            WHERE complete=0
+            ORDER BY priority DESC
         """
         params = ()
-        creatures = db.execute(sql, params).fetchall()
+        tasks_to_do = db.execute(sql, params).fetchall()
 
-        return render_template("pages/creature_list.jinja", creatures=creatures)
+        sql = """
+            SELECT id, name, priority, complete
+            FROM tasks
+            WHERE complete=1
+            ORDER BY priority DESC
+        """
+        params = ()
+        tasks_done = db.execute(sql, params).fetchall()
 
-
-#-----------------------------------------------------------
-# Help page - Show some help
-#-----------------------------------------------------------
-@app.get("/help")
-def show_help():
-
-    flash("Flash test message")
-    flash("Flash test message with a longer bit of text")
-    flash("Success test message", "success")
-    flash("Error test message", "error")
-
-    return render_template("pages/help.jinja")
-
+        return render_template(
+            "pages/task_list.jinja",
+            tasks_to_do=tasks_to_do,
+            tasks_done=tasks_done
+        )
 
 #===========================================================
 # Configure the app
