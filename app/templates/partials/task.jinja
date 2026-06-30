@@ -1,0 +1,19 @@
+<li
+    class="task {{ 'completed' if task.complete }}"
+    hx-trigger="click[!target.closest('a')]"
+    hx-swap="outerHTML"
+    hx-get="/task/{{ task.id }}/edit"
+>
+
+    <span class="priority priority-{{ task.priority }}">{{ task.priority }}</span>
+
+    <span class="name">{{ task.name }}</span>
+
+    {% if task.complete %}
+        <a class="delete"   href="/task/{{ task.id }}/delete">✗</a>
+        <a class="complete" href="/task/{{ task.id }}/incomplete">🗸</a>
+    {% else %}
+        <a class="complete" href="/task/{{ task.id }}/complete"></a>
+    {% endif %}
+
+</li>

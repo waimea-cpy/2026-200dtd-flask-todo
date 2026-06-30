@@ -12,66 +12,60 @@
             <img src="/static/images/icon.svg" alt="Creature Icon" class="logo">
         </a>
 
-        <h1>Awesome To Do App 4000</h1>
+        <h1>Tasks To Do</h1>
     </header>
-
-    <h2>Tasks To Do</h2>
 
     <ul class="tasks tasks-to-do">
 
         {% for task in tasks_to_do %}
 
-            <li class="task">
+            <li class="task" hx-trigger="click[!target.closest('a')]" hx-swap="outerHTML" hx-get="/task/{{ task.id }}/edit">
                 <span class="priority priority-{{ task.priority }}">{{ task.priority }}</span>
                 <span class="name">{{ task.name }}</span>
-                <a class="complete" href="/task/{{ task.id }}/complete"></a>
+                <a class="complete" href="/task/{{ task.id }}/complete">🗸</a>
             </li>
 
         {% else %}
 
-            <p>No Tasks Today!</p>
+            <p><strong>No tasks to-do today!</strong></p>
 
         {% endfor %}
 
     </ul>
 
 
+    {% if tasks_done | count > 0 %}
 
-    <h2>Tasks Completed</h2>
+        <ul class="tasks tasks-done">
 
-    <ul class="tasks tasks-done">
+            {% for task in tasks_done %}
 
-        {% for task in tasks_done %}
+                <li class="task completed" hx-trigger="click[!target.closest('a')]" hx-swap="outerHTML" hx-get="/task/{{ task.id }}/edit">
+                    <span class="priority priority-{{ task.priority }}">{{ task.priority }}</span>
+                    <span class="name">{{ task.name }}</span>
+                    <a class="delete"   href="/task/{{ task.id }}/delete">✗</a>
+                    <a class="complete" href="/task/{{ task.id }}/incomplete">🗸</a>
+                </li>
 
-            <li class="task completed">
-                <span class="priority priority-{{ task.priority }}">{{ task.priority }}</span>
-                <span class="name">{{ task.name }}</span>
-                <a class="complete" href="/task/{{ task.id }}/incomplete">🗸</a>
-            </li>
+            {% endfor %}
 
-        {% else %}
+        </ul>
 
-            <p>No Tasks Today!</p>
-
-        {% endfor %}
-
-    </ul>
-
+    {% endif %}
 
     <form method="post" action="/task/new">
-
-        <label>
-            Name
-            <input type="text" name="name" required>
-        </label>
 
         <label>
             Priority
             <input type="number" name="priority" min="1" max="5" value="3" required>
         </label>
 
+        <label>
+            Name
+            <input type="text" name="name" required>
+        </label>
+
         <button>Add Task</button>
     </form>
 
 {% endblock %}
-

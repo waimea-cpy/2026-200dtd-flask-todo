@@ -7,19 +7,22 @@
     --text-col:         #222;
     --text-col-inv:     #fff;
 
-    --back-col:         #999;
-    --back-col-panel:   #ddd;
+    --back-col:         #9cc;
+    --back-col-panel:   #cee;
     --back-col-task:    #fff;
 
     --border-col:       #333;
+    --border-width:     2px;
 
-    --accent-col:       #9d9;
+    --accent-col:       #2ca9bc;
 
-    --pri-5-col:        #c00;
-    --pri-4-col:        #c90;
-    --pri-3-col:        #0c0;
-    --pri-2-col:        #099;
-    --pri-1-col:        #06c;
+    --pri-5-col:        #0c7;
+    --pri-4-col:        #7c0;
+    --pri-3-col:        #cc0;
+    --pri-2-col:        #c70;
+    --pri-1-col:        #c00;
+
+    --danger-col:       #900;
 }
 
 
@@ -47,17 +50,10 @@ main {
 
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-
-    border: 3px solid var(--border-col);
-    border-radius: 1rem;
-    background-color: var(--accent-col);
-    overflow: hidden;
+    gap: 2rem;
 
     display: flex;
     flex-direction: column;
-
-    background-color: var(--back-col-panel);
 }
 
 
@@ -68,9 +64,6 @@ header {
     gap: 1rem;
     align-items: center;
     justify-content: center;
-    padding: 1rem;
-    border-bottom: 3px solid var(--border-col);
-    background-color: var(--accent-col);
 
     .logo {
         width: 2rem;
@@ -97,7 +90,7 @@ h2 {
     flex-direction: column;
     gap: 0.5rem;
     list-style: none;
-    padding: 0 1rem;
+    padding: 0;
     flex: 1;
 
     .task {
@@ -107,7 +100,7 @@ h2 {
         align-items: center;
 
         background-color: var(--back-col-task);
-        border: 2px solid var(--border-col);
+        border: var(--border-width) solid var(--border-col);
         border-radius: 1.5rem;
 
         transition: all 250ms;
@@ -143,6 +136,19 @@ h2 {
             font-size: 1.25rem;
         }
 
+        .delete {
+            font-size: 1.5rem;
+            font-weight: bold;
+            line-height: 1;
+            color: var(--danger-col);
+            text-decoration: none;
+            opacity: 0.5;
+
+            &:hover {
+                opacity: 1;
+            }
+        }
+
         .complete {
             font-size: 1.5rem;
             font-weight: bold;
@@ -153,20 +159,26 @@ h2 {
             width: 2rem;
             height: 2rem;
             border-radius: 2rem;
-            border: 3px solid var(--border-col);
-            color: var(--text-col);
+            border: var(--border-width) solid var(--border-col);
+            color: var(--text-col-inv);
             text-decoration: none;
 
             &:hover {
                 background-color: var(--accent-col);
             }
         }
+
+        &.completed .complete {
+            color: var(--text-col);
+
+            &:hover {
+                color: var(--accent-col);
+            }
+        }
     }
 }
 
 form {
-    padding: 1rem;
-    border-top: 3px solid var(--border-col);
     display: flex;
     align-items: flex-end;
     gap: 1rem;
@@ -176,18 +188,41 @@ form {
     }
 
     input {
-        border-radius: 0.5rem;
-        padding: 0.5rem 1rem;
         width: 100%;
-        font-size: 1rem;
     }
 
     button {
-        border-radius: 0.5rem;
-        padding: 0.5rem 1rem;
         white-space: nowrap;
         background-color: var(--accent-col);
     }
+
+    input, button {
+        border-radius: 0.5rem;
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+        border: var(--border-width) solid var(--border-col);
+    }
+
+    input[name="priority"] {
+        color: var(--text-col-inv);
+
+        &[value="1"] { background-color: var(--pri-1-col); }
+        &[value="2"] { background-color: var(--pri-2-col); }
+        &[value="3"] { background-color: var(--pri-3-col); }
+        &[value="4"] { background-color: var(--pri-4-col); }
+        &[value="5"] { background-color: var(--pri-5-col); }
+    }
+
+    &.task-form {
+        padding: 0.5rem;
+        gap: 0.5rem;
+
+        background-color: var(--back-col-panel);
+        border: var(--border-width) solid var(--border-col);
+        border-radius: 1.5rem;
+
+        input, button {
+            border-radius: 1rem;
+        }
+    }
 }
-
-

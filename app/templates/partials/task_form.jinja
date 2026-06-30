@@ -1,0 +1,33 @@
+<form
+    hx-post="/task/{{ task.id }}/update"
+    hx-swap="outerHTML"
+    class="task-form"
+>
+
+    <label>
+        Priority
+        <input
+            type="number"
+            name="priority"
+            min="1"
+            max="5"
+            value="{{ task.priority }}"
+            required
+            oninput="this.style.backgroundColor = 'var(--pri-' + this.value + '-col)'"
+        >
+    </label>
+
+    <label>
+        Name
+        <input type="text" name="name" value="{{ task.name }}" required>
+    </label>
+
+    <button>Save</button>
+
+    <button
+        hx-get="/task/{{ task.id }}"
+        hx-swap="outerHTML"
+        hx-target="closest form"
+    >Cancel</button>
+
+</form>
